@@ -1,0 +1,111 @@
+managed implementation in class zbp_sa_xl_upld_user_i unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZSA_XL_UPLD_USER_I alias XLUser
+persistent table zsa_xl_upld_user
+draft table zsa_xl_ud_user_d
+early numbering
+lock master
+total etag LastChangedAt
+authorization master ( global, instance )
+etag master LastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) EndUser;
+  field ( readonly ) FileId;
+  association _XLContact { create; }
+  association _XlStudent { create; }
+
+  action uploadExcelData result[1] $self;
+  determination FillFileStatus on modify {field EndUser; }
+  determination FillSelectedStatus on modify {field Attachment;}
+
+  side effects
+  {
+  field Attachment affects $self, field FileStatus, entity _XLContact, entity _XlStudent;
+  action uploadExcelData affects $self, entity _XLContact, entity _XlStudent , messages ;
+
+  }
+
+
+
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zsa_xl_upld_user
+    {
+      EndUser       = end_user;
+      FileId        = file_id;
+      FileStatus    = file_status;
+      Attachment    = attachment;
+      Mimetype      = mimetype;
+      Filename      = filename;
+      LastChangedAt = last_changed_at;
+    }
+}
+
+define behavior for ZSA_XL_CONTACT_I alias XLContact
+persistent table zsa_xl_contact
+draft table zsa_xl_contact_d
+lock dependent by _XLUser
+authorization dependent by _XLUser
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) ContactId;
+  field ( readonly ) EndUser, FileId;
+  association _XLUser;
+  mapping for zsa_xl_contact
+    {
+      EndUser      = end_user;
+      FileId       = file_id;
+      ContactId    = contact_id;
+      FirstName    = first_name;
+      MiddleName   = middle_name;
+      LastName     = last_name;
+      Gender       = gender;
+      Dob          = dob;
+      Age          = age;
+      PhoneNumber  = phone_number;
+      Email        = email;
+      Active       = active;
+      LastChangeAt = last_change_at;
+    }
+}
+
+define behavior for ZSA_XL_STUDENT_I alias XLStudent
+persistent table zsa_xl_student
+draft table zsa_xl_student_d
+lock dependent by _XLUser
+authorization dependent by _XLUser
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) StudentId;
+  field ( readonly ) EndUser, FileId;
+  association _XLUser;
+
+
+
+  mapping for zsa_xl_student
+    {
+      EndUser       = end_user;
+      FileId        = file_id;
+      StudentId     = student_id;
+      FullName      = full_name;
+      Gender        = gender;
+      Dob           = dob;
+      Doj           = doj;
+      Active        = active;
+      LastChangedAt = last_changed_at;
+    }
+}

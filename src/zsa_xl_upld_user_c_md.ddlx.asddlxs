@@ -1,0 +1,45 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+typeName: 'User File',
+typeNamePlural: 'User Files',
+title:{ type: #STANDARD , value: 'EndUser'},
+        description: { type: #STANDARD , value: 'FileId' },
+        imageUrl: 'Attachment'
+        }
+annotate entity ZSA_XL_UPLD_USER_C
+    with 
+{
+@UI.facet: [ 
+ { id: 'idFile', purpose: #STANDARD, position:50,
+   label: 'File Upload', type:#IDENTIFICATION_REFERENCE },
+
+   {  id: 'idContact', purpose: #STANDARD, position:60,
+   label: 'Contact Data', type: #LINEITEM_REFERENCE ,
+   targetElement: '_XLContact' },
+   
+   
+   {   id: 'idStudent', purpose: #STANDARD, position:60,
+   label: 'Student Data', type: #LINEITEM_REFERENCE ,
+   targetElement: '_XLStudent'  }    ]
+
+
+@UI.identification: [{ type: #FOR_ACTION, label: 'Upload Data', dataAction: 'uploadExcelData'  }]
+    EndUser;
+    //FileId;
+      @UI.lineItem: [{ position: 20, label: 'File Status' }]
+  @UI.dataPoint: { qualifier: 'tqStatus', title: 'File Status' }
+    FileStatus;
+      @UI.identification: [{ position: 30, label: 'Select Excel to Upload' }]
+    Attachment;
+    @UI.hidden: true
+    Mimetype;
+    @UI.lineItem: [{ position: 30, label: 'File Name' }]
+    Filename;
+     @UI.lineItem: [{ position: 50, label: 'Last Used At' }]
+    LastChangedAt;
+    /* Associations */
+     @UI.hidden: true
+    _XLContact;
+     @UI.hidden: true
+    _XlStudent;
+}

@@ -1,0 +1,58 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+typeName: 'Contact',
+typeNamePlural: 'Contacts',
+title:{ type: #STANDARD , value: 'EndUser'},
+description:{type: #STANDARD ,value: 'ContactId' }
+}
+annotate entity ZSA_XL_CONTACT_C with
+{
+
+  @UI.facet: [{
+  id: 'IdDetails',
+  purpose: #STANDARD,
+  position:  10,
+  label: 'Contact Details',
+  type: #IDENTIFICATION_REFERENCE
+  }]
+
+
+  @UI.hidden: true
+  EndUser;
+  @UI.hidden: true
+  FileId;
+  @UI.hidden: true
+  ContactId;
+  @UI.identification: [{ position: 10 , label: 'First Name'  }]
+  @UI.lineItem: [{ position: 10 , label: 'First Name'  }]
+  FirstName;
+  @UI.identification: [{ position: 20 , label: 'Middle Name'  }]
+  @UI.lineItem: [{ position: 20 , label: 'Middle Name'  }]
+  MiddleName;
+  @UI.identification: [{ position:30 , label: 'Last Name'  }]
+  @UI.lineItem: [{ position: 30 , label: 'Last Name'  }]
+  LastName;
+  @UI.identification: [{ position: 40 , label: 'Gender'  }]
+  @UI.lineItem: [{ position: 40 , label: 'Gender'  }]
+  Gender;
+  @UI.identification: [{ position: 50 , label: 'Date of Birth'  }]
+  @UI.lineItem: [{ position: 50 , label: 'DOB'  }]
+  Dob;
+  @UI.identification: [{ position: 60 , label: 'Date Of Joining'  }]
+  @UI.lineItem: [{ position: 60 , label: 'DOJ'  }]
+  Age;
+  @UI.identification: [{ position: 70 , label: 'Phone Number'  }]
+  @UI.lineItem: [{ position: 70 , label: 'Phone Number'  }]
+  PhoneNumber;
+  @UI.identification: [{ position: 80 , label: 'Email'  }]
+  @UI.lineItem: [{ position: 80 , label: 'Email'  }]
+  Email;
+  @UI.identification: [{ position: 90 , label: 'Status'  }]
+  @UI.lineItem: [{ position: 90 , label: 'Status'  }]
+  Active;
+ @UI.hidden: true
+  LastChangeAt;
+  /* Associations */
+  @UI.hidden: true
+  _XLUser;
+}

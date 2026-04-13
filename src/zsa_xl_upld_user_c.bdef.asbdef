@@ -1,0 +1,37 @@
+projection;
+strict ( 2 );
+use draft;
+
+use side effects;
+
+define behavior for ZSA_XL_UPLD_USER_C alias XLUser
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  use association _XLContact { create; }
+  use association _XlStudent { create; }
+}
+
+define behavior for ZSA_XL_CONTACT_C alias XLContact
+{
+  use update;
+  use delete;
+
+  use association _XLUser;
+}
+
+define behavior for ZSA_XL_STUDENT_C alias XLStudent
+{
+  use update;
+  use delete;
+
+  use association _XLUser;
+}

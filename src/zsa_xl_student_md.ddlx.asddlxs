@@ -1,0 +1,46 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+typeName: 'Student',
+typeNamePlural: 'Students',
+title:{ type: #STANDARD , value: 'EndUser'},
+description:{type: #STANDARD ,value: 'StudentId' }
+}
+
+annotate entity ZSA_XL_STUDENT_C with
+{
+
+  @UI.facet: [{
+  id: 'IdDetails',
+  purpose: #STANDARD,
+  position:  10,
+  label: 'Student Details',
+  type: #IDENTIFICATION_REFERENCE
+   }]
+
+  @UI.hidden: true
+  EndUser;
+  @UI.hidden: true
+  FileId;
+  @UI.hidden: true
+  StudentId;
+  @UI.identification: [{ position: 10 , label: 'Student Name'  }]
+  @UI.lineItem: [{ position: 10 , label: 'Student Name'  }]
+  FullName;
+  @UI.identification: [{ position: 20 , label: 'Gender'  }]
+  @UI.lineItem: [{ position: 20 , label: 'Gender'  }]
+  Gender;
+  @UI.identification: [{ position: 30 , label: 'Date of Brith'  }]
+  @UI.lineItem: [{ position: 30 , label: 'DOB'  }]
+  Dob;
+  @UI.identification: [{ position: 40 , label: 'Date Of Joining'  }]
+  @UI.lineItem: [{ position:40 , label: 'DOJ'  }]
+  Doj;
+  @UI.identification: [{ position: 50 , label: 'Status'  }]
+  @UI.lineItem: [{ position: 50 , label: 'Status'  }]
+  Active;
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  @UI.hidden: true
+  _XLUser;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service defintion for root user'
+define service ZSA_XL_UPLD_USER_C_sd {
+  expose ZSA_XL_UPLD_USER_C as XL_User;
+  expose ZSA_XL_CONTACT_C   as XL_Contact;
+  expose ZSA_XL_STUDENT_C   as XL_Student;
+}
